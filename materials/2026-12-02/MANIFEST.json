@@ -1,0 +1,125 @@
+{
+  "version": "1.5.8",
+  "date": "2026-11-25",
+  "generation": "Local Codex generated synthetic source Office files with python-docx/openpyxl. Approved pre-generated synthetic starting JPEG supplied locally. No private correspondence or client photos used. Not actual Copilot output.",
+  "content": "Learner inputs only; no worked answers, hidden sheets or spreadsheet formulas. ANP, Premium and AFYC are independent synthetic HKD labels, not official AIA definitions.",
+  "files": [
+    {
+      "path": "public/materials/2026-12-02/case-01-inbox.en.docx",
+      "public_url_path": "/materials/2026-12-02/case-01-inbox.en.docx",
+      "display_name": "Twelve fictional emails E1–E12",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 41585,
+      "sha256": "8c9b3ef4d41ad1b4bf77cca815e1c1c43eb6837c199b97789eaee7093acff329",
+      "status": "ready"
+    },
+    {
+      "path": "public/materials/2026-12-02/case-01-inbox.zh-HK.docx",
+      "public_url_path": "/materials/2026-12-02/case-01-inbox.zh-HK.docx",
+      "display_name": "Twelve fictional emails E1–E12",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 41585,
+      "sha256": "8c9b3ef4d41ad1b4bf77cca815e1c1c43eb6837c199b97789eaee7093acff329",
+      "status": "ready"
+    },
+    {
+      "path": "public/materials/2026-12-02/case-02-pipeline.en.xlsx",
+      "public_url_path": "/materials/2026-12-02/case-02-pipeline.en.xlsx",
+      "display_name": "36 synthetic applications and data dictionary",
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 12498,
+      "sha256": "a5034f33294cc6075e9f79d5c465a007567ff46a04fb3fc12a8d8c2cf80f04ed",
+      "status": "ready"
+    },
+    {
+      "path": "public/materials/2026-12-02/case-02-pipeline.zh-HK.xlsx",
+      "public_url_path": "/materials/2026-12-02/case-02-pipeline.zh-HK.xlsx",
+      "display_name": "36 synthetic applications and data dictionary",
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 12498,
+      "sha256": "a5034f33294cc6075e9f79d5c465a007567ff46a04fb3fc12a8d8c2cf80f04ed",
+      "status": "ready"
+    },
+    {
+      "path": "public/materials/2026-12-02/case-03-reference.jpg",
+      "public_url_path": "/materials/2026-12-02/case-03-reference.jpg",
+      "display_name": "A made-up starting picture already created for the exercise (not made by Copilot)",
+      "mime": "image/jpeg",
+      "bytes": 335883,
+      "sha256": "ae2065d17db044259fe891f9bc58ed3accc420009d2839b2ec54e8a5a3bcfb1c",
+      "status": "ready"
+    },
+    {
+      "path": "public/materials/2026-12-02/case-04-partner-briefing.en.docx",
+      "public_url_path": "/materials/2026-12-02/case-04-partner-briefing.en.docx",
+      "display_name": "Partner briefing planning record",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 39329,
+      "sha256": "1aa887e5070afe4b41faee5c10f58b3103b95d6207ebdfa71d0123e414b06d87",
+      "status": "ready"
+    },
+    {
+      "path": "public/materials/2026-12-02/case-04-partner-briefing.zh-HK.docx",
+      "public_url_path": "/materials/2026-12-02/case-04-partner-briefing.zh-HK.docx",
+      "display_name": "Partner briefing planning record",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 39329,
+      "sha256": "1aa887e5070afe4b41faee5c10f58b3103b95d6207ebdfa71d0123e414b06d87",
+      "status": "ready"
+    },
+    {
+      "path": "public/materials/2026-12-02/case-05-rsvp.en.xlsx",
+      "public_url_path": "/materials/2026-12-02/case-05-rsvp.en.xlsx",
+      "display_name": "Partner briefing invitation tracker",
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 8903,
+      "sha256": "2fdc8e04459c9175536d73b8e927d2a95da3b167af19736d9d6d7a273ad84ac7",
+      "status": "ready"
+    },
+    {
+      "path": "public/materials/2026-12-02/case-05-rsvp.zh-HK.xlsx",
+      "public_url_path": "/materials/2026-12-02/case-05-rsvp.zh-HK.xlsx",
+      "display_name": "Partner briefing invitation tracker",
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 8903,
+      "sha256": "2fdc8e04459c9175536d73b8e927d2a95da3b167af19736d9d6d7a273ad84ac7",
+      "status": "ready"
+    },
+    {
+      "path": "public/materials/2026-12-02/case-06-nb-brief.en.docx",
+      "public_url_path": "/materials/2026-12-02/case-06-nb-brief.en.docx",
+      "display_name": "New-business briefing request and figure guide",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 39733,
+      "sha256": "66b08e16a98b0a5295a212758dd6ab8a92178bc215d527ed5b0cc819b5616cd9",
+      "status": "ready"
+    },
+    {
+      "path": "public/materials/2026-12-02/case-06-nb-brief.zh-HK.docx",
+      "public_url_path": "/materials/2026-12-02/case-06-nb-brief.zh-HK.docx",
+      "display_name": "New-business briefing request and figure guide",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 39739,
+      "sha256": "ea5ff06dd2ce02daeb2b67ab6bcb16255734759b91f62ce58ceb94f2117423fc",
+      "status": "ready"
+    },
+    {
+      "path": "public/materials/2026-12-02/case-06-nb-monthly.en.xlsx",
+      "public_url_path": "/materials/2026-12-02/case-06-nb-monthly.en.xlsx",
+      "display_name": "Monthly new-business operations extract",
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 9156,
+      "sha256": "fa5b70aec3c53d6f8fa775277d20edd898c6fe7687cfdad609187b279f9bf878",
+      "status": "ready"
+    },
+    {
+      "path": "public/materials/2026-12-02/case-06-nb-monthly.zh-HK.xlsx",
+      "public_url_path": "/materials/2026-12-02/case-06-nb-monthly.zh-HK.xlsx",
+      "display_name": "Monthly new-business operations extract",
+      "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 9161,
+      "sha256": "6e8cbc999e8c0869eed44d5aac10522ffb7e7c2a7562b0c5e2e1b99937493eb2",
+      "status": "ready"
+    }
+  ]
+}

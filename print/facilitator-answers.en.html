@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reference answers and checks for facilitators</title>
+<style>
+@page { size: A4; margin: 14mm 13mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: #1d1d1f; background: #fff; font: 10.5pt/1.6 "Noto Sans CJK HK", "Noto Sans HK", "Microsoft JhengHei", "PingFang HK", "Segoe UI", Arial, sans-serif; }
+main { max-width: 186mm; margin: 0 auto; padding: 8mm 0 12mm; }
+h1 { font-size: 19pt; line-height: 1.25; margin: 0 0 2mm; }
+h2 { font-size: 14pt; line-height: 1.3; margin: 0 0 2mm; }
+h3 { font-size: 11.5pt; margin: 4mm 0 1.5mm; }
+p { margin: 1.5mm 0; }
+ul, ol { margin: 1.5mm 0; padding-left: 6mm; }
+li + li { margin-top: .8mm; }
+.band { border-top: 2.5mm solid #d31145; padding-top: 4mm; margin-bottom: 4mm; }
+.kind { font-size: 9pt; font-weight: 700; color: #b00e3a; }
+.sub { color: #45454a; }
+.card { break-before: page; }
+.card:first-of-type { break-before: auto; }
+.box { border: 1.2pt solid #1d1d1f; border-radius: 2.5mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.soft { background: #f8f5f2; border: 0.6pt solid #d2ccc6; border-radius: 2.5mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.write { border: 1.2pt solid #66666c; border-radius: 2.5mm; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.write .line { border-bottom: 0.6pt solid #b9b3ad; height: 8mm; display: flex; align-items: flex-end; font-weight: 700; font-size: 9.5pt; color: #45454a; }
+.write .blank { border-bottom: 0.6pt solid #b9b3ad; height: 8mm; }
+dl.dates { display: grid; grid-template-columns: max-content 1fr; gap: 1mm 4mm; margin: 2mm 0; }
+dl.dates dt { color: #45454a; } dl.dates dd { margin: 0; font-weight: 700; }
+.sec { border-radius: 2.5mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid-page; }
+.sec.public { border: 1.2pt solid #d31145; }
+.sec.procedure { border: 1.2pt dashed #66666c; }
+.sec.records { background: #f8f5f2; border: 0.6pt solid #d2ccc6; }
+.sec.brief { border: 0.6pt solid #d2ccc6; }
+.tier { font-size: 8.5pt; font-weight: 700; color: #45454a; }
+.sec.public .tier { color: #b00e3a; }
+.sec h3 { margin-top: 1mm; }
+.id { font-family: "Cascadia Mono", Consolas, "Noto Sans Mono CJK HK", monospace; font-weight: 700; background: #1d1d1f; color: #fff; border-radius: 1mm; padding: 0 1.5mm; margin-right: 2mm; font-size: 9.5pt; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9.5pt; table-layout: auto; }
+th, td { border: 0.6pt solid #d2ccc6; padding: 1.2mm 1.8mm; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+thead th { background: #f1ede9; white-space: nowrap; }
+tbody th { white-space: nowrap; }
+table.dense { font-size: 8.5pt; }
+@media print { #lab-pipeline table { table-layout: fixed; } #lab-pipeline th, #lab-pipeline td { white-space: normal; overflow-wrap: anywhere; } }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { width: 16mm; text-align: center; }
+.tick span { display: inline-block; width: 4mm; height: 4mm; border: 0.8pt solid #1d1d1f; border-radius: .6mm; }
+.note { font-size: 9pt; color: #45454a; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+.legend div { padding: 2mm 3mm; border-radius: 2mm; font-size: 9pt; }
+.src { overflow-wrap: anywhere; font-size: 9pt; }
+.paste { white-space: pre-wrap; overflow-wrap: anywhere; font: 9pt/1.5 "Cascadia Mono", Consolas, "Noto Sans Mono CJK HK", monospace; background: #f8f5f2; border: 0.6pt solid #d2ccc6; border-radius: 2mm; padding: 3mm; }
+.screen-only { display: block; }
+.status { font-weight: 700; }
+footer { margin-top: 8mm; padding-top: 2mm; border-top: 0.6pt solid #d2ccc6; font-size: 8.5pt; color: #45454a; }
+@media screen { body { background: #f3f0ec; } main { background: #fff; padding: 12mm 14mm; margin: 6mm auto; box-shadow: 0 0 0 1px #e6e2de; } }
+@media screen {
+  .table-viewport { max-width: 100%; overflow-x: auto; }
+  .src a { display: inline-block; min-height: 24px; }
+  #lab-pipeline table { min-width: 40rem; }
+  #lab-pipeline thead th { white-space: normal; }
+  .table-viewport:focus-visible { outline: 2px solid #a7103d; outline-offset: 2px; }
+}
+@media screen and (max-width: 46rem) {
+  main { margin: 0 auto; padding: 1.25rem 1rem; }
+  dl.dates { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+}
+@media print { #lab-pipeline thead th { white-space: normal; } .screen-only { display: none; } a { color: inherit; text-decoration: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header class="band"><p class="kind">AIA PD · Copilot Chat</p><h1>Reference answers and checks for facilitators</h1><p class="sub">Show these prewritten answers after learners have drafted and reviewed their prompts. If they used Copilot Chat, ask them to check the dates, figures and clauses against the source. Different wording can still be accurate.</p></header>
+<section id="a-procedure">
+  <h2>Prepare a partner-briefing action note</h2>
+  <h3>Four manual checks</h3>
+  <ol><li><strong>Source</strong><br>Do purpose and arrangements cite P0/P2 and use 11:00–11:30 / Room B? <span class="note">P0 P1 P2 P3</span></li><li><strong>Dates and conditions</strong><br>Is the agenda deadline updated to 4 December under P2, with the handout deadline unchanged? <span class="note">P0 P1 P2 P3</span></li><li><strong>Figures and format</strong><br>Is there a one-page brief with an action/owner/date table and source IDs? <span class="note">P0 P1 P2 P3</span></li><li><strong>Boundaries</strong><br>Are the response-list deadline, printing owner and final deadline still unconfirmed? <span class="note">P0 P1 P2 P3</span></li></ol>
+  <h3>Sample reply</h3>
+  <p>Prepare the checked output and keep it unsent.</p>
+  <h3>One-page Word brief with the purpose and agreed arrangements, an action/owner/date table, outstanding questions and source references.</h3>
+  <div class="table-viewport" tabindex="0"><table><tbody><tr><th scope="row">Colleague brief</th><td>Partner-briefing action note
+Purpose: introduce Partner Practice Exchange to bank and broker offices. [P0]
+Agreed arrangements: 2026-12-08, 11:00–11:30, Hong Kong time, Room B, superseding P1’s time and venue. [P2]
+Action | Owner | Date | Source
+Agenda | Calvin Lok | 2026-12-04 (updated) | P2
+Check handout clarity | Joyce Sze | 2026-12-04 | P1, P3
+Maintain response list | Fiona Tong | Not supplied | P3
+Outstanding: print deadline proposals are 2026-12-04 and 2026-12-07. Neither owner nor final deadline is agreed. Neither proposal is approval. [P3]</td><td class="note">P0 P1 P2 P3</td></tr></tbody></table></div>
+  
+  <h3>The claim the source does not support</h3>
+  <div class="box"><p><strong>Printing is approved and Joyce Sze will finalise it on 7 December.</strong></p><ul><li>P3 gives no agreed printing owner or deadline. The later proposal is not approval. <span class="note">P0 P1 P2 P3</span></li></ul></div>
+  <h3>Role-play follow-ups</h3>
+  <ul><li><strong>Colleague: </strong>What remains unconfirmed?<br>Use only the source. Mark missing owners or dates unconfirmed. This is teaching practice. Nothing is sent or applied to any system. <span class="note">P0 P1 P2 P3</span></li></ul>
+  <h3>Compare the two prompts</h3>
+  <p class="note">Original example</p><pre class="paste">Summarise this.</pre>
+  <p class="note">Example revision</p><pre class="paste">Goal: Turn the partner-briefing planning log into a one-page action brief my colleagues can follow.
+Context: I'm the PD partner coordinator. The briefing is on 8 December 2026 for bank and broker offices. Updates are added in date order, so later entries replace earlier ones.
+Source: Use only P0–P3 in the attached planning log.
+Expectations: One page in Word with (1) the purpose, (2) the latest agreed date, time and room, (3) a table of action, owner, due date and source ID, and (4) the questions still to settle. Where entries disagree, use the newest update and say what it replaced. Don't invent owners or dates that aren't given. Mark them to confirm. Create the .docx if you can. If not, give the complete text and say no file was created.</pre>
+  <ul><li>Names the source, format and unknowns.</li></ul>
+</section>
+<section class="card" id="a-inbox">
+  <h2>Inbox Zero Copilot</h2>
+  <h3>Review checklist</h3>
+  <ul></ul>
+  <div class="table-viewport" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">Reference priority</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">E1</th><td>This week</td><td>Keep the 11 December deadline.</td></tr><tr><th scope="row">E2</th><td>This week</td><td>Starting today is a recommendation. The deadline remains tomorrow at 17:00.</td></tr><tr><th scope="row">E3</th><td>This week</td><td>Keep the review scope. Do not imply approval.</td></tr><tr><th scope="row">E4</th><td>For information</td><td>Action depends on sharing a desk.</td></tr><tr><th scope="row">E5</th><td>This week</td><td>Training time is confirmed (11 December, 14:30–15:30). Presenter to confirm by 7 December.</td></tr><tr><th scope="row">E6</th><td>Today</td><td>Report only if the condition applies. Do not claim a report was sent.</td></tr><tr><th scope="row">E7</th><td>This week</td><td>Two all-day launches are confirmed (14 December, 4 January). The IFA channel date is not confirmed.</td></tr><tr><th scope="row">E8</th><td>This week</td><td>Nomination is due 8 December.</td></tr><tr><th scope="row">E9</th><td>Hand over</td><td>Refer to an authorised approver. Name and date are unconfirmed.</td></tr><tr><th scope="row">E10</th><td>This week</td><td>The all-day date is known. Target calendar needs confirmation. Plan only.</td></tr><tr><th scope="row">E11</th><td>This week</td><td>The relative date cannot be resolved reliably. Confirm first.</td></tr><tr><th scope="row">E12</th><td>This week</td><td>Check receipt without inventing report content.</td></tr></tbody></table></div>
+</section>
+<section id="a-pipeline">
+  <h2>Insight Generator</h2>
+  <h3>Review checklist</h3>
+  <ul></ul>
+  <h3>Totals from the pipeline rows</h3>
+  <pre class="paste">One slide | Synthetic NB snapshot | No .pptx created
+
+End of 19 November 2026 (2026-11-19), Hong Kong time
+
+15/24 = 62.5% of pending cases are stuck in underwriting, and 6 of the 7 oldest are waiting for medical evidence.
+
+Chart: branch × pending-age count heatmap
+
+Branch | 0–7 | 8–14 | 15–30 | 31+
+
+Quarry Bay | 2 | 2 | 2 | 1
+
+Jordan | 1 | 2 | 3 | 4
+
+Lai Chi Kok | 3 | 1 | 1 | 2
+
+Pending applications by product and current stage
+Product | Received | UW review | Medical evidence | Premium due | Awaiting delivery | Total (share)
+Hillmere Protection Plan | 1 | 4 | 5 | 0 | 0 | 10 (41.7%)
+Elmstead Savings Plan | 3 | 0 | 0 | 3 | 2 | 8 (33.3%)
+Kestrel Critical Illness Plan | 0 | 3 | 3 | 0 | 0 | 6 (25.0%)
+Total | 4 | 7 | 8 | 3 | 2 | 24
+In underwriting (UW review + medical evidence): Elmstead Savings Plan 0/8, Hillmere Protection Plan 9/10, Kestrel Critical Illness Plan 6/6.
+
+RM follow-up order
+RM (branch) | Pending (31+ days) | Oldest case | Next action
+1. Marcus Wan (Jordan) | 7 (3) | NB-006 · 52d · Medical evidence | Chase the medical report
+2. Jonathan Poon (Quarry Bay) | 5 (1) | NB-017 · 36d · Medical evidence | Chase the medical report
+3. Adrian Leung (Lai Chi Kok) | 4 (2) | NB-013 · 41d · Medical evidence | Chase the medical report
+4. Clara Cheuk (Jordan) | 3 (1) | NB-019 · 33d · Awaiting delivery | Arrange policy delivery
+5. Vivian Hau (Lai Chi Kok) | 3 (0) | NB-023 · 21d · UW review | Ask underwriting for a decision date
+6. Janice Tso (Quarry Bay) | 2 (0) | NB-020 · 27d · Premium due | Collect the outstanding premium
+Ranking: pending case count, highest first. If counts tie, the RM with the oldest pending case goes first.
+
+This week: call Marcus Wan first (7 pending) to chase medical evidence for NB-006, NB-010, NB-016, and clear the 5 savings cases waiting only on premium or delivery.
+
+Source: NB-001–NB-036. Count Pending only, with age from submission to cutoff.
+
+One-page Word executive summary (teaching example, no .docx created)
+
+End of 19 November 2026 (2026-11-19), Hong Kong time | NB-001–NB-036
+
+1. 24/36 = 66.7% of the 36 applications are still pending. 9 are delivered and 3 closed without delivery.
+2. Underwriting is the main bottleneck: 15/24 = 62.5% of pending cases sit in underwriting (7 in underwriting review, 8 waiting for medical evidence). All of them are protection or critical illness cases.
+3. The oldest cases are medical: 7/24 = 29.2% have waited 31+ days, and 6 of those 7 are waiting for medical evidence. Jordan holds 4 of them.
+
+Pending applications by product and current stage
+Product | Received | UW review | Medical evidence | Premium due | Awaiting delivery | Total (share)
+Hillmere Protection Plan | 1 | 4 | 5 | 0 | 0 | 10 (41.7%)
+Elmstead Savings Plan | 3 | 0 | 0 | 3 | 2 | 8 (33.3%)
+Kestrel Critical Illness Plan | 0 | 3 | 3 | 0 | 0 | 6 (25.0%)
+Total | 4 | 7 | 8 | 3 | 2 | 24
+In underwriting (UW review + medical evidence): Elmstead Savings Plan 0/8, Hillmere Protection Plan 9/10, Kestrel Critical Illness Plan 6/6.
+
+RM follow-up order
+RM (branch) | Pending (31+ days) | Oldest case | Next action
+1. Marcus Wan (Jordan) | 7 (3) | NB-006 · 52d · Medical evidence | Chase the medical report
+2. Jonathan Poon (Quarry Bay) | 5 (1) | NB-017 · 36d · Medical evidence | Chase the medical report
+3. Adrian Leung (Lai Chi Kok) | 4 (2) | NB-013 · 41d · Medical evidence | Chase the medical report
+4. Clara Cheuk (Jordan) | 3 (1) | NB-019 · 33d · Awaiting delivery | Arrange policy delivery
+5. Vivian Hau (Lai Chi Kok) | 3 (0) | NB-023 · 21d · UW review | Ask underwriting for a decision date
+6. Janice Tso (Quarry Bay) | 2 (0) | NB-020 · 27d · Premium due | Collect the outstanding premium
+Ranking: pending case count, highest first. If counts tie, the RM with the oldest pending case goes first.
+
+Risk: the 15 cases in underwriting carry HK$364,300 ANP, 56.6% of the HK$644,100 pending ANP. If medical evidence slips further, these deliveries move into next month.
+Opportunity: 5 savings cases are waiting only on premium or delivery (NB-019, NB-020, NB-025, NB-031, NB-032). No underwriting is involved, so they can be cleared this week.
+Follow-up order: call Marcus Wan first (Jordan, 7 pending, 3 aged 31+, starting with the medical evidence for NB-006, NB-010, NB-016). Then Jonathan Poon (5 pending) and Adrian Leung (4 pending, 2 aged 31+).
+Longest-waiting cases: 7 have waited 31+ days. 6 are waiting for medical evidence and 1 is awaiting policy delivery (NB-019). Next action: chase the medical reports through the RMs, and release the delivery case now.
+Is underwriting slow? The snapshot shows the backlog sits mainly in underwriting, especially medical evidence. To tell slow underwriting apart from clients not yet attending medicals, check the date each medical request was issued. ANP, Premium and AFYC are shown separately, never added together.
+
+Calculation appendix: branch totals 7+10+7=24. Age bands 0–7: 6, 8–14: 5, 15–30: 6, 31+: 7. Stages Received 4, Underwriting review 7, Medical evidence requested 8, Premium outstanding 3, Awaiting policy delivery 2. Exclude the 12 non-pending rows. The heatmap counts cases, not money.
+
+Optional: add a small SubmissionDate count line as an inset on the same slide. Keep the heatmap and one-page Word. No extra slide or file is required. Skip the inset if time is short.
+Count all 36 applications, including Pending, Delivered and Closed without delivery, once by SubmissionDate. Use one Hong Kong calendar day per point, 2026-09-19–2026-11-19 inclusive (62 days). Fill dates with no pack records with zero and trace each count to IDs. The count unit is applications/day, not a percentage. Any share uses all 36 as denominator. Zeros mean no records in this synthetic extract, not no business in the real portfolio. This is neither a pending-stock trend, status history nor a conversion line. Never use UpdatedDate to reconstruct those.
+SubmissionDate | Count | Source IDs (nonzero dates)
+2026-09-19 | 1 | NB-001
+2026-09-22 | 1 | NB-002
+2026-09-24 | 1 | NB-003
+2026-09-25 | 1 | NB-004
+2026-09-27 | 1 | NB-005
+2026-09-28 | 1 | NB-006
+2026-09-30 | 1 | NB-007
+2026-10-02 | 1 | NB-008
+2026-10-03 | 1 | NB-009
+2026-10-05 | 1 | NB-010
+2026-10-06 | 1 | NB-011
+2026-10-08 | 1 | NB-012
+2026-10-09 | 1 | NB-013
+2026-10-10 | 1 | NB-014
+2026-10-11 | 1 | NB-015
+2026-10-12 | 1 | NB-016
+2026-10-14 | 1 | NB-017
+2026-10-16 | 1 | NB-018
+2026-10-17 | 1 | NB-019
+2026-10-23 | 1 | NB-020
+2026-10-26 | 1 | NB-021
+2026-10-28 | 1 | NB-022
+2026-10-29 | 1 | NB-023
+2026-10-31 | 1 | NB-024
+2026-11-02 | 1 | NB-025
+2026-11-06 | 1 | NB-026
+2026-11-07 | 1 | NB-027
+2026-11-08 | 1 | NB-028
+2026-11-09 | 1 | NB-029
+2026-11-10 | 1 | NB-030
+2026-11-13 | 1 | NB-031
+2026-11-14 | 1 | NB-032
+2026-11-15 | 1 | NB-033
+2026-11-16 | 1 | NB-034
+2026-11-17 | 1 | NB-035
+2026-11-19 | 1 | NB-036
+Total: 36 unique IDs, NB-001–NB-036. The 36 dates with submissions and 26 dates with zero records make 62 days. Use the same source and cutoff in Word. Label the line as all statuses and the heatmap as the 24 Pending applications.</pre>
+</section>
+<footer>This workshop pack contains training material. It is not an AIA-issued document.</footer>
+</main>
+</body>
+</html>

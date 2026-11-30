@@ -1,0 +1,81 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PD Learning Studio//Challenge 1 sample//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Partner launch reminders (training sample)
+BEGIN:VTIMEZONE
+TZID:Asia/Hong_Kong
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:HKT
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:c1-e10-partner-practice-exchange@pd-learning-studio
+DTSTAMP:20261202T100000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Partner Practice Exchange channel launch – Alder Quay Bank
+DESCRIPTION:Source E10. Confirmed all-day launch\, Hong Kong time. Personal
+  or team calendar still to confirm with the coordinator.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Partner Practice Exchange launch tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c1-e5-hillmere-adviser-training@pd-learning-studio
+DTSTAMP:20261202T100000Z
+DTSTART;TZID=Asia/Hong_Kong:20261211T143000
+DTEND;TZID=Asia/Hong_Kong:20261211T153000
+SUMMARY:Hillmere adviser product training – Linden Reach Brokers
+LOCATION:Linden Reach Brokers\, Lai Chi Kok office
+DESCRIPTION:Source E5. Confirm the presenter by 7 December. The broker invi
+ tes its own advisers\, so no invitations are sent from this file.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Adviser training tomorrow
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Adviser training in 30 minutes
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c1-e7-hillmere-broker-launch@pd-learning-studio
+DTSTAMP:20261202T100000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Hillmere Protection Plan launch – broker channel
+DESCRIPTION:Source E7. Confirmed all-day launch\, Hong Kong time. Launch ki
+ t arrives one week before.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hillmere broker launch in one week – check the launch kit
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c1-e7-hillmere-bank-launch@pd-learning-studio
+DTSTAMP:20261202T100000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Hillmere Protection Plan launch – bank channel (Alder Quay Bank)
+DESCRIPTION:Source E7. Confirmed all-day launch\, Hong Kong time. Launch ki
+ t arrives one week before.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hillmere bank launch in one week – check the launch kit
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

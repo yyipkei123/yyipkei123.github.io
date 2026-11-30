@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Copilot Chat 工作坊：學員列印及離線版</title>
+<style>
+@page { size: A4; margin: 14mm 13mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: #1d1d1f; background: #fff; font: 10.5pt/1.6 "Noto Sans CJK HK", "Noto Sans HK", "Microsoft JhengHei", "PingFang HK", "Segoe UI", Arial, sans-serif; }
+main { max-width: 186mm; margin: 0 auto; padding: 8mm 0 12mm; }
+h1 { font-size: 19pt; line-height: 1.25; margin: 0 0 2mm; }
+h2 { font-size: 14pt; line-height: 1.3; margin: 0 0 2mm; }
+h3 { font-size: 11.5pt; margin: 4mm 0 1.5mm; }
+p { margin: 1.5mm 0; }
+ul, ol { margin: 1.5mm 0; padding-left: 6mm; }
+li + li { margin-top: .8mm; }
+.band { border-top: 2.5mm solid #d31145; padding-top: 4mm; margin-bottom: 4mm; }
+.kind { font-size: 9pt; font-weight: 700; color: #b00e3a; }
+.sub { color: #45454a; }
+.card { break-before: page; }
+.card:first-of-type { break-before: auto; }
+.box { border: 1.2pt solid #1d1d1f; border-radius: 2.5mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.soft { background: #f8f5f2; border: 0.6pt solid #d2ccc6; border-radius: 2.5mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.write { border: 1.2pt solid #66666c; border-radius: 2.5mm; padding: 2mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.write .line { border-bottom: 0.6pt solid #b9b3ad; height: 8mm; display: flex; align-items: flex-end; font-weight: 700; font-size: 9.5pt; color: #45454a; }
+.write .blank { border-bottom: 0.6pt solid #b9b3ad; height: 8mm; }
+dl.dates { display: grid; grid-template-columns: max-content 1fr; gap: 1mm 4mm; margin: 2mm 0; }
+dl.dates dt { color: #45454a; } dl.dates dd { margin: 0; font-weight: 700; }
+.sec { border-radius: 2.5mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid-page; }
+.sec.public { border: 1.2pt solid #d31145; }
+.sec.procedure { border: 1.2pt dashed #66666c; }
+.sec.records { background: #f8f5f2; border: 0.6pt solid #d2ccc6; }
+.sec.brief { border: 0.6pt solid #d2ccc6; }
+.tier { font-size: 8.5pt; font-weight: 700; color: #45454a; }
+.sec.public .tier { color: #b00e3a; }
+.sec h3 { margin-top: 1mm; }
+.id { font-family: "Cascadia Mono", Consolas, "Noto Sans Mono CJK HK", monospace; font-weight: 700; background: #1d1d1f; color: #fff; border-radius: 1mm; padding: 0 1.5mm; margin-right: 2mm; font-size: 9.5pt; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0; font-size: 9.5pt; table-layout: auto; }
+th, td { border: 0.6pt solid #d2ccc6; padding: 1.2mm 1.8mm; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+thead th { background: #f1ede9; white-space: nowrap; }
+tbody th { white-space: nowrap; }
+table.dense { font-size: 8.5pt; }
+@media print { #lab-pipeline table { table-layout: fixed; } #lab-pipeline th, #lab-pipeline td { white-space: normal; overflow-wrap: anywhere; } }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tick { width: 16mm; text-align: center; }
+.tick span { display: inline-block; width: 4mm; height: 4mm; border: 0.8pt solid #1d1d1f; border-radius: .6mm; }
+.note { font-size: 9pt; color: #45454a; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+.legend div { padding: 2mm 3mm; border-radius: 2mm; font-size: 9pt; }
+.src { overflow-wrap: anywhere; font-size: 9pt; }
+.paste { white-space: pre-wrap; overflow-wrap: anywhere; font: 9pt/1.5 "Cascadia Mono", Consolas, "Noto Sans Mono CJK HK", monospace; background: #f8f5f2; border: 0.6pt solid #d2ccc6; border-radius: 2mm; padding: 3mm; }
+.screen-only { display: block; }
+.status { font-weight: 700; }
+footer { margin-top: 8mm; padding-top: 2mm; border-top: 0.6pt solid #d2ccc6; font-size: 8.5pt; color: #45454a; }
+@media screen { body { background: #f3f0ec; } main { background: #fff; padding: 12mm 14mm; margin: 6mm auto; box-shadow: 0 0 0 1px #e6e2de; } }
+@media screen {
+  .table-viewport { max-width: 100%; overflow-x: auto; }
+  .src a { display: inline-block; min-height: 24px; }
+  #lab-pipeline table { min-width: 40rem; }
+  #lab-pipeline thead th { white-space: normal; }
+  .table-viewport:focus-visible { outline: 2px solid #a7103d; outline-offset: 2px; }
+}
+@media screen and (max-width: 46rem) {
+  main { margin: 0 auto; padding: 1.25rem 1rem; }
+  dl.dates { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+}
+@media print { #lab-pipeline thead th { white-space: normal; } .screen-only { display: none; } a { color: inherit; text-decoration: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header class="band">
+  <p class="kind">AIA PD · Copilot Chat</p>
+  <h1>Copilot Chat 工作坊：學員列印及離線版</h1>
+  <p class="sub">建議路線：整理夥伴簡報行動簡介 → 收件匣整理 → 新業務數據洞察 · 約 38 分鐘</p>
+</header>
+<div class="box"><h2>怎樣使用這份資料</h2><ol><li>這份資料可在瀏覽器離線閱讀，也可以用 A4 紙列印。請依次完成程序更新、收件匣及銷售管道練習。</li><li>如公司允許，在瀏覽器選取「可貼上的文字」。把練習資料和自己的提示詞貼到公司核准的 Copilot Chat，並對照原文核對回覆。</li><li>如未能使用 Copilot Chat，請在紙上寫提示詞，再請同事按提示詞和原文試寫答案。獨自練習時，可自行試寫。</li><li>用自評表找出提示詞可以改進的地方，再寫修訂稿。導師另備參考答案。</li></ol><p class="note">練習中的紀錄、角色和編號都是虛構的。請勿寫下或貼上真實客戶、保單或機密資料，也不要發送練習電郵。標有 [S#] 的內容轉述自公開資料，只供核對練習，不構成建議。</p></div>
+<h3>資料類別</h3>
+<div class="legend">
+  <div class="sec public">公開資料（經轉述，附來源）</div>
+  <div class="sec procedure">虛構訓練程序</div>
+  <div class="sec records">虛構紀錄</div>
+  <div class="sec brief">說明</div>
+</div>
+
+<section class="card" id="case-procedure">
+  <div class="band"><p class="kind">建議路線 · 1/3 · 約 18 分鐘</p><h2>整理夥伴簡報行動簡介</h2>
+    <p class="kind">PD 協調同事的留言</p>
+    <p>我們正在籌備 2026 年 12 月 8 日的夥伴簡報，安排分散在這些筆記和更新中。請整理成一頁 Word 簡介，列出目的、最新已同意的安排、各人要做的事及期限，以及待確認問題。請保留來源編號，方便我核對。</p><p class="note">虛構教學材料：數據、角色及流程均屬虛構，並非 AIA 業績、正式定義或已確認程序。</p></div>
+  <h3>這次要準備甚麼</h3><p>我們正在籌備 2026 年 12 月 8 日的夥伴簡報，安排分散在這些筆記和更新中。請整理成一頁 Word 簡介，列出目的、最新已同意的安排、各人要做的事及期限，以及待確認問題。請保留來源編號，方便我核對。</p>
+  <h3>要交甚麼</h3><p>一頁 Word 簡介，列出目的及已同意的安排、行動／負責人／日期表、待確認問題及來源編號。</p>
+  <h3>關鍵日期</h3>
+  <dl class="dates"><dt>簡報日期</dt><dd>2026-12-08 · 11:00–11:30 · 香港時間 <span class="note">P0 P2</span></dd></dl>
+  <h3>第一稿</h3>
+  <p>附加來源，然後在核准 Copilot 撰寫並試用提示詞。</p>
+  <div class="write"><div class="line">目標：</div><div class="blank"></div><div class="line">背景：</div><div class="blank"></div><div class="line">來源：</div><div class="blank"></div><div class="line">要求：</div><div class="blank"></div></div>
+  <div class="soft"><h3>需要提示時，逐項閱讀</h3><ol><li>想清楚讀者、來源及需要的成果格式。</li></ol></div>
+  <div class="box"><h3>預先編寫的練習回覆</h3>
+    <p>印刷已獲批准，施綽怡會在 12 月 7 日定稿。</p><p>對照來源檢查以下教學回覆。</p>
+    <p class="note">如試用了公司核准的 Copilot Chat，也請用原文核對你收到的回覆。</p></div>
+  <h3>自己或請同事核對</h3>
+  <div class="table-viewport" tabindex="0"><table><thead><tr><th scope="col">準則</th><th scope="col" class="tick">第一稿</th><th scope="col" class="tick">修訂稿</th></tr></thead><tbody><tr><th scope="row">我有寫明要交甚麼、用甚麼格式。</th><td class="tick"><span></span></td><td class="tick"><span></span></td></tr><tr><th scope="row">我有寫明讀者是誰，以及用哪個日期或截至時間。</th><td class="tick"><span></span></td><td class="tick"><span></span></td></tr><tr><th scope="row">我要求 Copilot 只用貼上的資料，並註明來源編號。</th><td class="tick"><span></span></td><td class="tick"><span></span></td></tr><tr><th scope="row">我有交代資料不足時怎樣處理。</th><td class="tick"><span></span></td><td class="tick"><span></span></td></tr><tr><th scope="row">我有寫明限制，例如不可承諾批核或自行補上日期。</th><td class="tick"><span></span></td><td class="tick"><span></span></td></tr><tr><th scope="row">我有指定篇幅和語言。</th><td class="tick"><span></span></td><td class="tick"><span></span></td></tr></tbody></table></div>
+  <h3>修訂稿</h3>
+  <div class="write"><div class="line">目標：</div><div class="blank"></div><div class="line">背景：</div><div class="blank"></div><div class="line">來源：</div><div class="blank"></div><div class="line">要求：</div><div class="blank"></div></div>
+  <h3>回覆PD 協調同事</h3>
+  <p>核對來源後才整理交接。</p>
+  <p class="note">這是練習草稿，請勿發送。</p>
+  <div class="write"><div class="blank"></div><div class="blank"></div><div class="blank"></div><div class="blank"></div><div class="blank"></div><div class="blank"></div></div>
+  <h3>一頁 Word 簡介，列出目的及已同意的安排、行動／負責人／日期表、待確認問題及來源編號。</h3>
+  <div class="write"><div class="blank"></div><div class="blank"></div><div class="blank"></div><div class="blank"></div><div class="blank"></div><div class="blank"></div></div>
+  <div class="soft"><h3>手動放入 Office · Word</h3><ol><li>複製已核對的簡介。如果文字在 Copilot Chat，可用回覆下方的複製功能，或自行選取文字。</li><li>在 Word 開啟新文件，用「只保留文字」貼上。</li><li>如果行動表貼成了普通文字，可請 Copilot 用 Tab 分隔各欄，再用 Word 的「文字轉換成表格」。</li><li>交出前，用四項核對再檢查 Word 版本一次。</li></ol><p class="note">請按自己的 Office 版本操作，選單名稱可能不同。</p></div>
+</section>
+
+<section class="card" id="extract-procedure">
+  <div class="band"><p class="kind">整理夥伴簡報行動簡介 · TRN-PD-158-PROCEDURE</p><h2>入門摘錄</h2><p class="note">這是工作坊練習資料。程序和個案紀錄都是虛構的。公開資料會用 [S#] 標明出處。這份教材不是由 AIA 發出的。</p></div>
+  <section class="sec records" id="src-P0"><p class="tier">虛構紀錄</p><h3><span class="id">P0</span>Purpose and task</h3><p>This record is for the partner briefing on 2026-12-08 about Partner Practice Exchange, for bank and broker offices. Please prepare a one-page colleague action brief from this record.</p></section>
+<section class="sec records" id="src-P1"><p class="tier">虛構紀錄</p><h3><span class="id">P1</span>Planning notes, 2026-11-27</h3><p>The briefing was planned for 2026-12-08, 10:00–10:30 Hong Kong time, Room A. Fiona Tong coordinates. Calvin Lok prepares the agenda by 2026-12-03. Joyce Sze checks handout clarity by 2026-12-04. Alder Quay Bank and Linden Reach Brokers will each send representatives.</p></section>
+<section class="sec records" id="src-P2"><p class="tier">虛構紀錄</p><h3><span class="id">P2</span>Update, 2026-11-30</h3><p>Fiona Tong confirmed the revised booking for 11:00–11:30 in Room B. The date is unchanged. Calvin Lok’s agenda is now due on 2026-12-04. Other agreed items remain unchanged.</p></section>
+<section class="sec records" id="src-P3"><p class="tier">虛構紀錄</p><h3><span class="id">P3</span>Update, 2026-12-01</h3><p>Joyce Sze will check handout clarity by 2026-12-04. Fiona Tong maintains the response list. No deadline was supplied. The print deadline is still open. The dates proposed are 2026-12-04 and 2026-12-07. Both the date and the person responsible await agreement.</p></section>
+  <div class="screen-only"><h3>可貼上的文字</h3><pre class="paste">This is a workshop exercise. The procedures and records are made up. Public facts are retold in our own words and marked with [S#] source IDs. AIA did not issue this pack.
+
+[P0] Purpose and task
+This record is for the partner briefing on 2026-12-08 about Partner Practice Exchange, for bank and broker offices. Please prepare a one-page colleague action brief from this record.
+
+[P1] Planning notes, 2026-11-27
+The briefing was planned for 2026-12-08, 10:00–10:30 Hong Kong time, Room A. Fiona Tong coordinates. Calvin Lok prepares the agenda by 2026-12-03. Joyce Sze checks handout clarity by 2026-12-04. Alder Quay Bank and Linden Reach Brokers will each send representatives.
+
+[P2] Update, 2026-11-30
+Fiona Tong confirmed the revised booking for 11:00–11:30 in Room B. The date is unchanged. Calvin Lok’s agenda is now due on 2026-12-04. Other agreed items remain unchanged.
+
+[P3] Update, 2026-12-01
+Joyce Sze will check handout clarity by 2026-12-04. Fiona Tong maintains the response list. No deadline was supplied. The print deadline is still open. The dates proposed are 2026-12-04 and 2026-12-07. Both the date and the person responsible await agreement.</pre></div>
+</section>
+
+<section class="card" id="lab-inbox">
+  <div class="band"><p class="kind">建議路線 · 2/3</p><h2>收件匣整理</h2><p class="sub">約 10 分鐘 · </p></div>
+  <div class="box"><h3>你的任務</h3><p>整理十二封夥伴／渠道協調電郵。</p></div>
+  <h3>練習資料</h3>
+  <p class="note">這是 PD 夥伴協調組在 2026-12-02（星期三）的虛構收件匣。</p><section><h3>E1 · Annual conduct training reminder</h3><p>From: Nora Shum · Compliance Officer</p><p>To: Hong Kong Office Distribution List</p><p>Date: 2026-12-02 09:05 Hong Kong time</p><p>Dear colleagues,</p><p>The annual online conduct course is open. This is our routine reminder to all colleagues. Please set aside time to finish it by 11 December. We don’t need a reply today.</p><p>Kind regards,<br>Nora Shum</p></section><section><h3>E2 · October new-business report</h3><p>From: Ellis To · Management Office Executive</p><p>To: PD Partner Coordination</p><p>Date: 2026-12-02 09:30 Hong Kong time</p><p>Dear Partner Coordination team,</p><p>I’m putting together the agenda for the 7 December management meeting. Could you send me three points on October new business by 5 pm on 3 December? The data file isn’t attached here. Please ask our reporting colleague for the October figures before writing the summary.</p><p>Kind regards,<br>Ellis To</p></section><section><h3>E3 · Partner newsletter draft</h3><p>From: Mira Yiu · Marketing Editor</p><p>To: PD Partner Coordination</p><p>Date: 2026-12-02 10:10 Hong Kong time</p><p>Dear Partner Coordination team,</p><p>We’re editing the Partner Practice Exchange item for the partner newsletter. Could you read it from a partner’s perspective and flag any wording that’s unclear by 9 December? Product and marketing approvals are handled separately.</p><p>Kind regards,<br>Mira Yiu</p></section><section><h3>E4 · Clean-desk check on Wednesday</h3><p>From: Nora Shum · Compliance Officer</p><p>To: Hong Kong Office Distribution List</p><p>Date: 2026-12-02 10:45 Hong Kong time</p><p>Dear colleagues,</p><p>If you share a desk with another colleague, please take part in this Wednesday’s clean-desk check. We’ve used the office mailing list so everyone who shares a desk gets the notice. For everyone else, this is for information.</p><p>Kind regards,<br>Nora Shum</p></section><section><h3>E5 · Adviser product training for Hillmere Protection Plan</h3><p>[EXT] This email originated from outside the organisation. Do not click links or open attachments unless you recognise the sender.</p><p>From: Owen Ching · Training Manager, Linden Reach Brokers</p><p>To: PD Partner Coordination</p><p>Date: 2026-12-02 11:20 Hong Kong time</p><p>Dear Partner Coordination team,</p><p>Linden Reach Brokers has booked the adviser product training for the Hillmere Protection Plan launch on Friday 11 December 2026, 14:30–15:30 Hong Kong time, at our Lai Chi Kok office. Could you confirm by 7 December who from your team will present? We will invite our advisers ourselves, so please do not send them calendar invitations.</p><p>Kind regards,<br>Owen Ching</p></section><section><h3>E6 · Urgent: data incident reporting</h3><p>From: Nora Shum · Compliance Officer</p><p>To: Hong Kong Office Distribution List</p><p>Date: 2026-12-02 11:50 Hong Kong time</p><p>Dear colleagues,</p><p>A reminder for all colleagues. If you’ve sent customer data to a personal email address, please report it to Compliance through the internal incident channel before close of business today. Please keep customer details out of email replies. If this doesn’t apply to you, no reply is needed.</p><p>Kind regards,<br>Nora Shum</p></section><section><h3>E7 · Hillmere Protection Plan launch dates by channel</h3><p>From: Ivy Kwan · Product Marketing Manager</p><p>To: PD Partner Coordination</p><p>Date: 2026-12-02 13:15 Hong Kong time</p><p>Dear Partner Coordination team,</p><p>Launch dates for Hillmere Protection Plan are now confirmed by channel. The broker channel (Linden Reach Brokers) launches on Monday 14 December 2026 and the bank channel (Alder Quay Bank) on Monday 4 January 2027. Both are all-day launches, Hong Kong time. The IFA channel date is still being agreed and will follow in January. Launch kits will go out one week before each date. Please add the confirmed dates to the team launch calendar.</p><p>Kind regards,<br>Ivy Kwan</p></section><section><h3>E8 · Nominate for the prompt clinic</h3><p>From: Ellis To · Management Office Executive</p><p>To: PD Partner Coordination</p><p>Date: 2026-12-02 14:00 Hong Kong time</p><p>Dear Partner Coordination team,</p><p>We’re collecting team nominations for the prompt clinic. The partner coordination place is still open. Could you check who’s interested and nominate one willing colleague by 8 December?</p><p>Kind regards,<br>Ellis To</p></section><section><h3>E9 · Approve brochure quotation for printing</h3><p>From: Mira Yiu · Marketing Editor</p><p>To: PD Partner Coordination</p><p>Date: 2026-12-02 15:30 Hong Kong time</p><p>Dear Partner Coordination team,</p><p>The printing quotation for the partner brochure is waiting for approval. As the coordination team doesn’t have authority to approve it, could you route the quotation to an authorised colleague? That will let Marketing follow up on the print arrangements.</p><p>Kind regards,<br>Mira Yiu</p></section><section><h3>E10 · Partner Practice Exchange channel launch</h3><p>[EXT] This email originated from outside the organisation. Do not click links or open attachments unless you recognise the sender.</p><p>From: Robin Mok · Channel Officer, Alder Quay Bank</p><p>To: PD Partner Coordination</p><p>Date: 2026-12-02 15:40 Hong Kong time</p><p>Dear Partner Coordination team,</p><p>Alder Quay Bank has confirmed 10 December as the channel launch day for Partner Practice Exchange. It’s an all-day entry in Hong Kong time. Please prepare the calendar entry as a draft and confirm on your side whether it belongs on a personal or team calendar. Please do not send invitations.</p><p>Kind regards,<br>Robin Mok</p></section><section><h3>E11 · Channel Skills Series date to confirm</h3><p>From: Erin Yau · Channel Operations Officer</p><p>To: PD Partner Coordination</p><p>Date: 2026-12-02 15:50 Hong Kong time</p><p>Dear Partner Coordination team,</p><p>I found a handover note saying Channel Skills Series goes live “next Friday afternoon”. The note is undated and gives no calendar date for the launch. Could you check the date and time with the partner and ask whether the entry belongs on a personal or team calendar?</p><p>Kind regards,<br>Erin Yau</p></section><section><h3>E12 · Partner report receipt acknowledgement</h3><p>[EXT] This email originated from outside the organisation. Do not click links or open attachments unless you recognise the sender.</p><p>From: Robin Mok · Channel Officer, Alder Quay Bank</p><p>To: PD Partner Coordination</p><p>Date: 2026-12-02 16:00 Hong Kong time</p><p>Dear Partner Coordination team,</p><p>We sent Alder Quay Bank’s monthly report separately. I haven’t attached another copy to this follow-up. Could you check the coordination mailbox and let me know by 3 December whether the report reached you? A receipt confirmation is all we need.</p><p>Kind regards,<br>Robin Mok</p></section>
+  <h3>步驟</h3>
+  <ol></ol>
+  <h3>你的提示詞</h3>
+  <div class="write"><div class="line">目標：</div><div class="blank"></div><div class="line">背景：</div><div class="blank"></div><div class="line">來源：</div><div class="blank"></div><div class="line">要求：</div><div class="blank"></div></div>
+  <p class="note"><strong>在 Office 程式內做：</strong> </p>
+  <div class="screen-only"><h3>可貼上的文字</h3><pre class="paste">Partnership Distribution · Partner coordination. These 12 messages are a representative extract from the end of 2 December 2026, Hong Kong time. A team may receive 100+ messages daily.
+
+E1 · Annual conduct training reminder
+From: Nora Shum · Compliance Officer
+To: Hong Kong Office Distribution List
+Date: 2026-12-02 09:05 Hong Kong time
+Dear colleagues,
+The annual online conduct course is open. This is our routine reminder to all colleagues. Please set aside time to finish it by 11 December. We don’t need a reply today.
+Kind regards,
+Nora Shum
+
+E2 · October new-business report
+From: Ellis To · Management Office Executive
+To: PD Partner Coordination
+Date: 2026-12-02 09:30 Hong Kong time
+Dear Partner Coordination team,
+I’m putting together the agenda for the 7 December management meeting. Could you send me three points on October new business by 5 pm on 3 December? The data file isn’t attached here. Please ask our reporting colleague for the October figures before writing the summary.
+Kind regards,
+Ellis To
+
+E3 · Partner newsletter draft
+From: Mira Yiu · Marketing Editor
+To: PD Partner Coordination
+Date: 2026-12-02 10:10 Hong Kong time
+Dear Partner Coordination team,
+We’re editing the Partner Practice Exchange item for the partner newsletter. Could you read it from a partner’s perspective and flag any wording that’s unclear by 9 December? Product and marketing approvals are handled separately.
+Kind regards,
+Mira Yiu
+
+E4 · Clean-desk check on Wednesday
+From: Nora Shum · Compliance Officer
+To: Hong Kong Office Distribution List
+Date: 2026-12-02 10:45 Hong Kong time
+Dear colleagues,
+If you share a desk with another colleague, please take part in this Wednesday’s clean-desk check. We’ve used the office mailing list so everyone who shares a desk gets the notice. For everyone else, this is for information.
+Kind regards,
+Nora Shum
+
+E5 · [EXT] Adviser product training for Hillmere Protection Plan
+[EXT] This email originated from outside the organisation. Do not click links or open attachments unless you recognise the sender.
+From: Owen Ching · Training Manager, Linden Reach Brokers
+To: PD Partner Coordination
+Date: 2026-12-02 11:20 Hong Kong time
+Dear Partner Coordination team,
+Linden Reach Brokers has booked the adviser product training for the Hillmere Protection Plan launch on Friday 11 December 2026, 14:30–15:30 Hong Kong time, at our Lai Chi Kok office. Could you confirm by 7 December who from your team will present? We will invite our advisers ourselves, so please do not send them calendar invitations.
+Kind regards,
+Owen Ching
+
+E6 · Urgent: data incident reporting
+From: Nora Shum · Compliance Officer
+To: Hong Kong Office Distribution List
+Date: 2026-12-02 11:50 Hong Kong time
+Dear colleagues,
+A reminder for all colleagues. If you’ve sent customer data to a personal email address, please report it to Compliance through the internal incident channel before close of business today. Please keep customer details out of email replies. If this doesn’t apply to you, no reply is needed.
+Kind regards,
+Nora Shum
+
+E7 · Hillmere Protection Plan launch dates by channel
+From: Ivy Kwan · Product Marketing Manager
+To: PD Partner Coordination
+Date: 2026-12-02 13:15 Hong Kong time
+Dear Partner Coordination team,
+Launch dates for Hillmere Protection Plan are now confirmed by channel. The broker channel (Linden Reach Brokers) launches on Monday 14 December 2026 and the bank channel (Alder Quay Bank) on Monday 4 January 2027. Both are all-day launches, Hong Kong time. The IFA channel date is still being agreed and will follow in January. Launch kits will go out one week before each date. Please add the confirmed dates to the team launch calendar.
+Kind regards,
+Ivy Kwan
+
+E8 · Nominate for the prompt clinic
+From: Ellis To · Management Office Executive
+To: PD Partner Coordination
+Date: 2026-12-02 14:00 Hong Kong time
+Dear Partner Coordination team,
+We’re collecting team nominations for the prompt clinic. The partner coordination place is still open. Could you check who’s interested and nominate one willing colleague by 8 December?
+Kind regards,
+Ellis To
+
+E9 · Approve brochure quotation for printing
+From: Mira Yiu · Marketing Editor
+To: PD Partner Coordination
+Date: 2026-12-02 15:30 Hong Kong time
+Dear Partner Coordination team,
+The printing quotation for the partner brochure is waiting for approval. As the coordination team doesn’t have authority to approve it, could you route the quotation to an authorised colleague? That will let Marketing follow up on the print arrangements.
+Kind regards,
+Mira Yiu
+
+E10 · [EXT] Partner Practice Exchange channel launch
+[EXT] This email originated from outside the organisation. Do not click links or open attachments unless you recognise the sender.
+From: Robin Mok · Channel Officer, Alder Quay Bank
+To: PD Partner Coordination
+Date: 2026-12-02 15:40 Hong Kong time
+Dear Partner Coordination team,
+Alder Quay Bank has confirmed 10 December as the channel launch day for Partner Practice Exchange. It’s an all-day entry in Hong Kong time. Please prepare the calendar entry as a draft and confirm on your side whether it belongs on a personal or team calendar. Please do not send invitations.
+Kind regards,
+Robin Mok
+
+E11 · Channel Skills Series date to confirm
+From: Erin Yau · Channel Operations Officer
+To: PD Partner Coordination
+Date: 2026-12-02 15:50 Hong Kong time
+Dear Partner Coordination team,
+I found a handover note saying Channel Skills Series goes live “next Friday afternoon”. The note is undated and gives no calendar date for the launch. Could you check the date and time with the partner and ask whether the entry belongs on a personal or team calendar?
+Kind regards,
+Erin Yau
+
+E12 · [EXT] Partner report receipt acknowledgement
+[EXT] This email originated from outside the organisation. Do not click links or open attachments unless you recognise the sender.
+From: Robin Mok · Channel Officer, Alder Quay Bank
+To: PD Partner Coordination
+Date: 2026-12-02 16:00 Hong Kong time
+Dear Partner Coordination team,
+We sent Alder Quay Bank’s monthly report separately. I haven’t attached another copy to this follow-up. Could you check the coordination mailbox and let me know by 3 December whether the report reached you? A receipt confirmation is all we need.
+Kind regards,
+Robin Mok</pre></div>
+</section>
+
+<section class="card" id="lab-pipeline">
+  <div class="band"><p class="kind">建議路線 · 3/3</p><h2>新業務數據洞察</h2><p class="sub">約 10 分鐘 · </p></div>
+  <div class="box"><h3>你的任務</h3><p>36 宗虛構申請：一張投影片及一頁 Word。</p></div>
+  <h3>練習資料</h3>
+  <p class="note">這份銷售管道紀錄截至 2026-11-19。產品名稱及數字均為練習而編寫，並非 AIA 銷售資料。</p><p>One row is one submitted new-business application. The cutoff is the end of 19 November 2026, Hong Kong time. Pending means submitted and still awaiting delivery, not including delivered applications or applications closed without delivery. PendingDays is the number of calendar days from SubmissionDate to the cutoff. If it was submitted on the cutoff day, that is 0. Leave PendingDays blank when the application is not pending. UpdatedDate is the latest update. It does not reset age, and it is not a stage history or a service-level target. UnderwritingStage is the current stage of a pending case. Underwriting review and Medical evidence requested are the underwriting stages. Status is a separate field. ANP is annualised new premium: the yearly premium for regular-pay plans, or 10% of a single premium (Elmstead Savings Plan is single premium). Premium is the premium on the application and AFYC is the first-year commission. Never add the three together. AmountDue is the initial premium payable on the application. Unpaid means 0 paid. Part paid is more than 0 but less than AmountDue. Paid equals AmountDue. Amounts are a snapshot for each application, not revenue or period sales. Branch, partner and product names are fictional. RM names are fictional colleagues, each serving one branch. PendingDays counts from submission. Use the current stage to see where the backlog sits. For the heatmap, count only pending applications by branch and by waiting-time bands 0–7, 8–14, 15–30 and 31+ days. If you use a percentage, name the denominator.
+Optional line-chart method: Count all 36 applications, including Pending, Delivered and Closed without delivery, once by SubmissionDate. Use one Hong Kong calendar day per point, 2026-09-19–2026-11-19 inclusive (62 days). Fill dates with no pack records with zero and trace each count to IDs. The count unit is applications/day, not a percentage. Any share uses all 36 as denominator. Zeros mean no records in this synthetic extract, not no business in the real portfolio. This is neither a pending-stock trend, status history nor a conversion line. Never use UpdatedDate to reconstruct those.</p><h3>申請資料 1/3 · ID</h3><div class="table-viewport" tabindex="0"><table class="dense"><thead><tr><th scope="col">ID</th><th scope="col">Channel</th><th scope="col">Partner</th><th scope="col">Branch</th><th scope="col">RM</th><th scope="col">SubmissionDate</th></tr></thead><tbody><tr><th scope="row">NB-001</th><td>Bank</td><td>Alder Quay Bank</td><td>Quarry Bay</td><td>Janice Tso</td><td>2026-09-19</td></tr><tr><th scope="row">NB-002</th><td>Bank</td><td>Alder Quay Bank</td><td>Quarry Bay</td><td>Jonathan Poon</td><td>2026-09-22</td></tr><tr><th scope="row">NB-003</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Clara Cheuk</td><td>2026-09-24</td></tr><tr><th scope="row">NB-004</th><td>Broker</td><td>Linden Reach Brokers</td><td>Lai Chi Kok</td><td>Vivian Hau</td><td>2026-09-25</td></tr><tr><th scope="row">NB-005</th><td>Broker</td><td>Linden Reach Brokers</td><td>Lai Chi Kok</td><td>Adrian Leung</td><td>2026-09-27</td></tr><tr><th scope="row">NB-006</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Marcus Wan</td><td>2026-09-28</td></tr><tr><th scope="row">NB-007</th><td>Bank</td><td>Alder Quay Bank</td><td>Quarry Bay</td><td>Janice Tso</td><td>2026-09-30</td></tr><tr><th scope="row">NB-008</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Marcus Wan</td><td>2026-10-02</td></tr><tr><th scope="row">NB-009</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Clara Cheuk</td><td>2026-10-03</td></tr><tr><th scope="row">NB-010</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Marcus Wan</td><td>2026-10-05</td></tr><tr><th scope="row">NB-011</th><td>Bank</td><td>Alder Quay Bank</td><td>Quarry Bay</td><td>Jonathan Poon</td><td>2026-10-06</td></tr><tr><th scope="row">NB-012</th><td>Broker</td><td>Linden Reach Brokers</td><td>Lai Chi Kok</td><td>Vivian Hau</td><td>2026-10-08</td></tr><tr><th scope="row">NB-013</th><td>Broker</td><td>Linden Reach Brokers</td><td>Lai Chi Kok</td><td>Adrian Leung</td><td>2026-10-09</td></tr><tr><th scope="row">NB-014</th><td>Broker</td><td>Linden Reach Brokers</td><td>Lai Chi Kok</td><td>Adrian Leung</td><td>2026-10-10</td></tr><tr><th scope="row">NB-015</th><td>Bank</td><td>Alder Quay Bank</td><td>Quarry Bay</td><td>Janice Tso</td><td>2026-10-11</td></tr><tr><th scope="row">NB-016</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Marcus Wan</td><td>2026-10-12</td></tr><tr><th scope="row">NB-017</th><td>Bank</td><td>Alder Quay Bank</td><td>Quarry Bay</td><td>Jonathan Poon</td><td>2026-10-14</td></tr><tr><th scope="row">NB-018</th><td>Broker</td><td>Linden Reach Brokers</td><td>Lai Chi Kok</td><td>Adrian Leung</td><td>2026-10-16</td></tr><tr><th scope="row">NB-019</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Clara Cheuk</td><td>2026-10-17</td></tr><tr><th scope="row">NB-020</th><td>Bank</td><td>Alder Quay Bank</td><td>Quarry Bay</td><td>Janice Tso</td><td>2026-10-23</td></tr><tr><th scope="row">NB-021</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Marcus Wan</td><td>2026-10-26</td></tr><tr><th scope="row">NB-022</th><td>Bank</td><td>Alder Quay Bank</td><td>Quarry Bay</td><td>Jonathan Poon</td><td>2026-10-28</td></tr><tr><th scope="row">NB-023</th><td>Broker</td><td>Linden Reach Brokers</td><td>Lai Chi Kok</td><td>Vivian Hau</td><td>2026-10-29</td></tr><tr><th scope="row">NB-024</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Marcus Wan</td><td>2026-10-31</td></tr><tr><th scope="row">NB-025</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Clara Cheuk</td><td>2026-11-02</td></tr><tr><th scope="row">NB-026</th><td>Broker</td><td>Linden Reach Brokers</td><td>Lai Chi Kok</td><td>Adrian Leung</td><td>2026-11-06</td></tr><tr><th scope="row">NB-027</th><td>Bank</td><td>Alder Quay Bank</td><td>Quarry Bay</td><td>Jonathan Poon</td><td>2026-11-07</td></tr><tr><th scope="row">NB-028</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Marcus Wan</td><td>2026-11-08</td></tr><tr><th scope="row">NB-029</th><td>Bank</td><td>Alder Quay Bank</td><td>Quarry Bay</td><td>Janice Tso</td><td>2026-11-09</td></tr><tr><th scope="row">NB-030</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Clara Cheuk</td><td>2026-11-10</td></tr><tr><th scope="row">NB-031</th><td>Bank</td><td>Alder Quay Bank</td><td>Quarry Bay</td><td>Jonathan Poon</td><td>2026-11-13</td></tr><tr><th scope="row">NB-032</th><td>Broker</td><td>Linden Reach Brokers</td><td>Lai Chi Kok</td><td>Adrian Leung</td><td>2026-11-14</td></tr><tr><th scope="row">NB-033</th><td>Bank</td><td>Alder Quay Bank</td><td>Jordan</td><td>Marcus Wan</td><td>2026-11-15</td></tr><tr><th scope="row">NB-034</th><td>Broker</td><td>Linden Reach Brokers</td><td>Lai Chi Kok</td><td>Vivian Hau</td><td>2026-11-16</td></tr><tr><th scope="row">NB-035</th><td>Bank</td><td>Alder Quay Bank</td><td>Quarry Bay</td><td>Jonathan Poon</td><td>2026-11-17</td></tr><tr><th scope="row">NB-036</th><td>Broker</td><td>Linden Reach Brokers</td><td>Lai Chi Kok</td><td>Vivian Hau</td><td>2026-11-19</td></tr></tbody></table></div><h3>申請資料 2/3 · ID</h3><div class="table-viewport" tabindex="0"><table class="dense"><thead><tr><th scope="col">ID</th><th scope="col">PendingDays</th><th scope="col">UpdatedDate</th><th scope="col">Status</th><th scope="col">UnderwritingStage</th><th scope="col">ProductName</th></tr></thead><tbody><tr><th scope="row">NB-001</th><td>—</td><td>2026-10-14</td><td>Delivered</td><td>Complete</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-002</th><td>—</td><td>2026-10-17</td><td>Delivered</td><td>Complete</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-003</th><td>—</td><td>2026-10-19</td><td>Delivered</td><td>Complete</td><td>Hillmere Protection Plan</td></tr><tr><th scope="row">NB-004</th><td>—</td><td>2026-10-20</td><td>Delivered</td><td>Complete</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-005</th><td>—</td><td>2026-10-22</td><td>Delivered</td><td>Complete</td><td>Kestrel Critical Illness Plan</td></tr><tr><th scope="row">NB-006</th><td class="num">52</td><td>2026-10-05</td><td>Pending</td><td>Medical evidence requested</td><td>Hillmere Protection Plan</td></tr><tr><th scope="row">NB-007</th><td>—</td><td>2026-10-25</td><td>Delivered</td><td>Complete</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-008</th><td>—</td><td>2026-10-22</td><td>Closed without delivery</td><td>Closed</td><td>Hillmere Protection Plan</td></tr><tr><th scope="row">NB-009</th><td>—</td><td>2026-10-28</td><td>Delivered</td><td>Complete</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-010</th><td class="num">45</td><td>2026-10-12</td><td>Pending</td><td>Medical evidence requested</td><td>Kestrel Critical Illness Plan</td></tr><tr><th scope="row">NB-011</th><td>—</td><td>2026-10-31</td><td>Delivered</td><td>Complete</td><td>Kestrel Critical Illness Plan</td></tr><tr><th scope="row">NB-012</th><td>—</td><td>2026-10-28</td><td>Closed without delivery</td><td>Closed</td><td>Kestrel Critical Illness Plan</td></tr><tr><th scope="row">NB-013</th><td class="num">41</td><td>2026-10-16</td><td>Pending</td><td>Medical evidence requested</td><td>Kestrel Critical Illness Plan</td></tr><tr><th scope="row">NB-014</th><td>—</td><td>2026-11-04</td><td>Delivered</td><td>Complete</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-015</th><td>—</td><td>2026-10-31</td><td>Closed without delivery</td><td>Closed</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-016</th><td class="num">38</td><td>2026-10-19</td><td>Pending</td><td>Medical evidence requested</td><td>Hillmere Protection Plan</td></tr><tr><th scope="row">NB-017</th><td class="num">36</td><td>2026-10-21</td><td>Pending</td><td>Medical evidence requested</td><td>Hillmere Protection Plan</td></tr><tr><th scope="row">NB-018</th><td class="num">34</td><td>2026-10-23</td><td>Pending</td><td>Medical evidence requested</td><td>Hillmere Protection Plan</td></tr><tr><th scope="row">NB-019</th><td class="num">33</td><td>2026-11-18</td><td>Pending</td><td>Awaiting policy delivery</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-020</th><td class="num">27</td><td>2026-11-16</td><td>Pending</td><td>Premium outstanding</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-021</th><td class="num">24</td><td>2026-11-16</td><td>Pending</td><td>Underwriting review</td><td>Hillmere Protection Plan</td></tr><tr><th scope="row">NB-022</th><td class="num">22</td><td>2026-11-16</td><td>Pending</td><td>Underwriting review</td><td>Kestrel Critical Illness Plan</td></tr><tr><th scope="row">NB-023</th><td class="num">21</td><td>2026-11-16</td><td>Pending</td><td>Underwriting review</td><td>Kestrel Critical Illness Plan</td></tr><tr><th scope="row">NB-024</th><td class="num">19</td><td>2026-11-15</td><td>Pending</td><td>Medical evidence requested</td><td>Kestrel Critical Illness Plan</td></tr><tr><th scope="row">NB-025</th><td class="num">17</td><td>2026-11-16</td><td>Pending</td><td>Premium outstanding</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-026</th><td class="num">13</td><td>2026-11-16</td><td>Pending</td><td>Underwriting review</td><td>Hillmere Protection Plan</td></tr><tr><th scope="row">NB-027</th><td class="num">12</td><td>2026-11-15</td><td>Pending</td><td>Medical evidence requested</td><td>Hillmere Protection Plan</td></tr><tr><th scope="row">NB-028</th><td class="num">11</td><td>2026-11-16</td><td>Pending</td><td>Underwriting review</td><td>Hillmere Protection Plan</td></tr><tr><th scope="row">NB-029</th><td class="num">10</td><td>2026-11-16</td><td>Pending</td><td>Underwriting review</td><td>Hillmere Protection Plan</td></tr><tr><th scope="row">NB-030</th><td class="num">9</td><td>2026-11-16</td><td>Pending</td><td>Underwriting review</td><td>Kestrel Critical Illness Plan</td></tr><tr><th scope="row">NB-031</th><td class="num">6</td><td>2026-11-16</td><td>Pending</td><td>Premium outstanding</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-032</th><td class="num">5</td><td>2026-11-18</td><td>Pending</td><td>Awaiting policy delivery</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-033</th><td class="num">4</td><td>2026-11-15</td><td>Pending</td><td>Received</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-034</th><td class="num">3</td><td>2026-11-16</td><td>Pending</td><td>Received</td><td>Hillmere Protection Plan</td></tr><tr><th scope="row">NB-035</th><td class="num">2</td><td>2026-11-17</td><td>Pending</td><td>Received</td><td>Elmstead Savings Plan</td></tr><tr><th scope="row">NB-036</th><td class="num">0</td><td>2026-11-19</td><td>Pending</td><td>Received</td><td>Elmstead Savings Plan</td></tr></tbody></table></div><h3>申請資料 3/3 · ID</h3><div class="table-viewport" tabindex="0"><table class="dense"><thead><tr><th scope="col">ID</th><th scope="col">ANP_HKD</th><th scope="col">Premium_HKD</th><th scope="col">AFYC_HKD</th><th scope="col">PaymentStatus</th><th scope="col">AmountDue_HKD</th><th scope="col">AmountPaid_HKD</th></tr></thead><tbody><tr><th scope="row">NB-001</th><td class="num">18000</td><td class="num">180000</td><td class="num">7200</td><td>Paid</td><td class="num">180000</td><td class="num">180000</td></tr><tr><th scope="row">NB-002</th><td class="num">35000</td><td class="num">350000</td><td class="num">14000</td><td>Paid</td><td class="num">350000</td><td class="num">350000</td></tr><tr><th scope="row">NB-003</th><td class="num">15800</td><td class="num">15800</td><td class="num">5530</td><td>Paid</td><td class="num">15800</td><td class="num">15800</td></tr><tr><th scope="row">NB-004</th><td class="num">26000</td><td class="num">260000</td><td class="num">10400</td><td>Paid</td><td class="num">260000</td><td class="num">260000</td></tr><tr><th scope="row">NB-005</th><td class="num">17900</td><td class="num">17900</td><td class="num">5370</td><td>Paid</td><td class="num">17900</td><td class="num">17900</td></tr><tr><th scope="row">NB-006</th><td class="num">32400</td><td class="num">32400</td><td class="num">11340</td><td>Paid</td><td class="num">32400</td><td class="num">32400</td></tr><tr><th scope="row">NB-007</th><td class="num">80000</td><td class="num">800000</td><td class="num">32000</td><td>Paid</td><td class="num">800000</td><td class="num">800000</td></tr><tr><th scope="row">NB-008</th><td class="num">24000</td><td class="num">24000</td><td class="num">8400</td><td>Unpaid</td><td class="num">24000</td><td class="num">0</td></tr><tr><th scope="row">NB-009</th><td class="num">20000</td><td class="num">200000</td><td class="num">8000</td><td>Paid</td><td class="num">200000</td><td class="num">200000</td></tr><tr><th scope="row">NB-010</th><td class="num">21500</td><td class="num">21500</td><td class="num">6450</td><td>Paid</td><td class="num">21500</td><td class="num">21500</td></tr><tr><th scope="row">NB-011</th><td class="num">14600</td><td class="num">14600</td><td class="num">4380</td><td>Paid</td><td class="num">14600</td><td class="num">14600</td></tr><tr><th scope="row">NB-012</th><td class="num">13200</td><td class="num">13200</td><td class="num">3960</td><td>Unpaid</td><td class="num">13200</td><td class="num">0</td></tr><tr><th scope="row">NB-013</th><td class="num">23800</td><td class="num">23800</td><td class="num">7140</td><td>Paid</td><td class="num">23800</td><td class="num">23800</td></tr><tr><th scope="row">NB-014</th><td class="num">45000</td><td class="num">450000</td><td class="num">18000</td><td>Paid</td><td class="num">450000</td><td class="num">450000</td></tr><tr><th scope="row">NB-015</th><td class="num">22000</td><td class="num">220000</td><td class="num">8800</td><td>Unpaid</td><td class="num">220000</td><td class="num">0</td></tr><tr><th scope="row">NB-016</th><td class="num">27600</td><td class="num">27600</td><td class="num">9660</td><td>Paid</td><td class="num">27600</td><td class="num">27600</td></tr><tr><th scope="row">NB-017</th><td class="num">36000</td><td class="num">36000</td><td class="num">12600</td><td>Paid</td><td class="num">36000</td><td class="num">36000</td></tr><tr><th scope="row">NB-018</th><td class="num">30000</td><td class="num">30000</td><td class="num">10500</td><td>Paid</td><td class="num">30000</td><td class="num">30000</td></tr><tr><th scope="row">NB-019</th><td class="num">50000</td><td class="num">500000</td><td class="num">20000</td><td>Paid</td><td class="num">500000</td><td class="num">500000</td></tr><tr><th scope="row">NB-020</th><td class="num">60000</td><td class="num">600000</td><td class="num">24000</td><td>Part paid</td><td class="num">600000</td><td class="num">300000</td></tr><tr><th scope="row">NB-021</th><td class="num">18600</td><td class="num">18600</td><td class="num">6510</td><td>Paid</td><td class="num">18600</td><td class="num">18600</td></tr><tr><th scope="row">NB-022</th><td class="num">19200</td><td class="num">19200</td><td class="num">5760</td><td>Paid</td><td class="num">19200</td><td class="num">19200</td></tr><tr><th scope="row">NB-023</th><td class="num">15600</td><td class="num">15600</td><td class="num">4680</td><td>Paid</td><td class="num">15600</td><td class="num">15600</td></tr><tr><th scope="row">NB-024</th><td class="num">16400</td><td class="num">16400</td><td class="num">4920</td><td>Paid</td><td class="num">16400</td><td class="num">16400</td></tr><tr><th scope="row">NB-025</th><td class="num">25000</td><td class="num">250000</td><td class="num">10000</td><td>Part paid</td><td class="num">250000</td><td class="num">125000</td></tr><tr><th scope="row">NB-026</th><td class="num">20400</td><td class="num">20400</td><td class="num">7140</td><td>Paid</td><td class="num">20400</td><td class="num">20400</td></tr><tr><th scope="row">NB-027</th><td class="num">22800</td><td class="num">22800</td><td class="num">7980</td><td>Paid</td><td class="num">22800</td><td class="num">22800</td></tr><tr><th scope="row">NB-028</th><td class="num">42000</td><td class="num">42000</td><td class="num">14700</td><td>Paid</td><td class="num">42000</td><td class="num">42000</td></tr><tr><th scope="row">NB-029</th><td class="num">25200</td><td class="num">25200</td><td class="num">8820</td><td>Paid</td><td class="num">25200</td><td class="num">25200</td></tr><tr><th scope="row">NB-030</th><td class="num">12800</td><td class="num">12800</td><td class="num">3840</td><td>Paid</td><td class="num">12800</td><td class="num">12800</td></tr><tr><th scope="row">NB-031</th><td class="num">40000</td><td class="num">400000</td><td class="num">16000</td><td>Unpaid</td><td class="num">400000</td><td class="num">0</td></tr><tr><th scope="row">NB-032</th><td class="num">28000</td><td class="num">280000</td><td class="num">11200</td><td>Paid</td><td class="num">280000</td><td class="num">280000</td></tr><tr><th scope="row">NB-033</th><td class="num">30000</td><td class="num">300000</td><td class="num">12000</td><td>Unpaid</td><td class="num">300000</td><td class="num">0</td></tr><tr><th scope="row">NB-034</th><td class="num">19800</td><td class="num">19800</td><td class="num">6930</td><td>Unpaid</td><td class="num">19800</td><td class="num">0</td></tr><tr><th scope="row">NB-035</th><td class="num">15000</td><td class="num">150000</td><td class="num">6000</td><td>Paid</td><td class="num">150000</td><td class="num">150000</td></tr><tr><th scope="row">NB-036</th><td class="num">12000</td><td class="num">120000</td><td class="num">4800</td><td>Unpaid</td><td class="num">120000</td><td class="num">0</td></tr></tbody></table></div>
+  <h3>步驟</h3>
+  <ol></ol>
+  <h3>你的提示詞</h3>
+  <div class="write"><div class="line">目標：</div><div class="blank"></div><div class="line">背景：</div><div class="blank"></div><div class="line">來源：</div><div class="blank"></div><div class="line">要求：</div><div class="blank"></div></div>
+  <p class="note"><strong>在 Office 程式內做：</strong> </p>
+  <div class="screen-only"><h3>可貼上的文字</h3><pre class="paste">Synthetic teaching material: data, roles and workflows are fictional, not AIA results, official definitions or confirmed procedures.
+One row is one submitted new-business application. The cutoff is the end of 19 November 2026, Hong Kong time. Pending means submitted and still awaiting delivery, not including delivered applications or applications closed without delivery. PendingDays is the number of calendar days from SubmissionDate to the cutoff. If it was submitted on the cutoff day, that is 0. Leave PendingDays blank when the application is not pending. UpdatedDate is the latest update. It does not reset age, and it is not a stage history or a service-level target. UnderwritingStage is the current stage of a pending case. Underwriting review and Medical evidence requested are the underwriting stages. Status is a separate field. ANP is annualised new premium: the yearly premium for regular-pay plans, or 10% of a single premium (Elmstead Savings Plan is single premium). Premium is the premium on the application and AFYC is the first-year commission. Never add the three together. AmountDue is the initial premium payable on the application. Unpaid means 0 paid. Part paid is more than 0 but less than AmountDue. Paid equals AmountDue. Amounts are a snapshot for each application, not revenue or period sales. Branch, partner and product names are fictional. RM names are fictional colleagues, each serving one branch. PendingDays counts from submission. Use the current stage to see where the backlog sits. For the heatmap, count only pending applications by branch and by waiting-time bands 0–7, 8–14, 15–30 and 31+ days. If you use a percentage, name the denominator.
+Optional line-chart method: Count all 36 applications, including Pending, Delivered and Closed without delivery, once by SubmissionDate. Use one Hong Kong calendar day per point, 2026-09-19–2026-11-19 inclusive (62 days). Fill dates with no pack records with zero and trace each count to IDs. The count unit is applications/day, not a percentage. Any share uses all 36 as denominator. Zeros mean no records in this synthetic extract, not no business in the real portfolio. This is neither a pending-stock trend, status history nor a conversion line. Never use UpdatedDate to reconstruct those.
+
+ID	Channel	Partner	Branch	RM	SubmissionDate	PendingDays	UpdatedDate	Status	UnderwritingStage	ProductName	ANP_HKD	Premium_HKD	AFYC_HKD	PaymentStatus	AmountDue_HKD	AmountPaid_HKD
+NB-001	Bank	Alder Quay Bank	Quarry Bay	Janice Tso	2026-09-19		2026-10-14	Delivered	Complete	Elmstead Savings Plan	18000	180000	7200	Paid	180000	180000
+NB-002	Bank	Alder Quay Bank	Quarry Bay	Jonathan Poon	2026-09-22		2026-10-17	Delivered	Complete	Elmstead Savings Plan	35000	350000	14000	Paid	350000	350000
+NB-003	Bank	Alder Quay Bank	Jordan	Clara Cheuk	2026-09-24		2026-10-19	Delivered	Complete	Hillmere Protection Plan	15800	15800	5530	Paid	15800	15800
+NB-004	Broker	Linden Reach Brokers	Lai Chi Kok	Vivian Hau	2026-09-25		2026-10-20	Delivered	Complete	Elmstead Savings Plan	26000	260000	10400	Paid	260000	260000
+NB-005	Broker	Linden Reach Brokers	Lai Chi Kok	Adrian Leung	2026-09-27		2026-10-22	Delivered	Complete	Kestrel Critical Illness Plan	17900	17900	5370	Paid	17900	17900
+NB-006	Bank	Alder Quay Bank	Jordan	Marcus Wan	2026-09-28	52	2026-10-05	Pending	Medical evidence requested	Hillmere Protection Plan	32400	32400	11340	Paid	32400	32400
+NB-007	Bank	Alder Quay Bank	Quarry Bay	Janice Tso	2026-09-30		2026-10-25	Delivered	Complete	Elmstead Savings Plan	80000	800000	32000	Paid	800000	800000
+NB-008	Bank	Alder Quay Bank	Jordan	Marcus Wan	2026-10-02		2026-10-22	Closed without delivery	Closed	Hillmere Protection Plan	24000	24000	8400	Unpaid	24000	0
+NB-009	Bank	Alder Quay Bank	Jordan	Clara Cheuk	2026-10-03		2026-10-28	Delivered	Complete	Elmstead Savings Plan	20000	200000	8000	Paid	200000	200000
+NB-010	Bank	Alder Quay Bank	Jordan	Marcus Wan	2026-10-05	45	2026-10-12	Pending	Medical evidence requested	Kestrel Critical Illness Plan	21500	21500	6450	Paid	21500	21500
+NB-011	Bank	Alder Quay Bank	Quarry Bay	Jonathan Poon	2026-10-06		2026-10-31	Delivered	Complete	Kestrel Critical Illness Plan	14600	14600	4380	Paid	14600	14600
+NB-012	Broker	Linden Reach Brokers	Lai Chi Kok	Vivian Hau	2026-10-08		2026-10-28	Closed without delivery	Closed	Kestrel Critical Illness Plan	13200	13200	3960	Unpaid	13200	0
+NB-013	Broker	Linden Reach Brokers	Lai Chi Kok	Adrian Leung	2026-10-09	41	2026-10-16	Pending	Medical evidence requested	Kestrel Critical Illness Plan	23800	23800	7140	Paid	23800	23800
+NB-014	Broker	Linden Reach Brokers	Lai Chi Kok	Adrian Leung	2026-10-10		2026-11-04	Delivered	Complete	Elmstead Savings Plan	45000	450000	18000	Paid	450000	450000
+NB-015	Bank	Alder Quay Bank	Quarry Bay	Janice Tso	2026-10-11		2026-10-31	Closed without delivery	Closed	Elmstead Savings Plan	22000	220000	8800	Unpaid	220000	0
+NB-016	Bank	Alder Quay Bank	Jordan	Marcus Wan	2026-10-12	38	2026-10-19	Pending	Medical evidence requested	Hillmere Protection Plan	27600	27600	9660	Paid	27600	27600
+NB-017	Bank	Alder Quay Bank	Quarry Bay	Jonathan Poon	2026-10-14	36	2026-10-21	Pending	Medical evidence requested	Hillmere Protection Plan	36000	36000	12600	Paid	36000	36000
+NB-018	Broker	Linden Reach Brokers	Lai Chi Kok	Adrian Leung	2026-10-16	34	2026-10-23	Pending	Medical evidence requested	Hillmere Protection Plan	30000	30000	10500	Paid	30000	30000
+NB-019	Bank	Alder Quay Bank	Jordan	Clara Cheuk	2026-10-17	33	2026-11-18	Pending	Awaiting policy delivery	Elmstead Savings Plan	50000	500000	20000	Paid	500000	500000
+NB-020	Bank	Alder Quay Bank	Quarry Bay	Janice Tso	2026-10-23	27	2026-11-16	Pending	Premium outstanding	Elmstead Savings Plan	60000	600000	24000	Part paid	600000	300000
+NB-021	Bank	Alder Quay Bank	Jordan	Marcus Wan	2026-10-26	24	2026-11-16	Pending	Underwriting review	Hillmere Protection Plan	18600	18600	6510	Paid	18600	18600
+NB-022	Bank	Alder Quay Bank	Quarry Bay	Jonathan Poon	2026-10-28	22	2026-11-16	Pending	Underwriting review	Kestrel Critical Illness Plan	19200	19200	5760	Paid	19200	19200
+NB-023	Broker	Linden Reach Brokers	Lai Chi Kok	Vivian Hau	2026-10-29	21	2026-11-16	Pending	Underwriting review	Kestrel Critical Illness Plan	15600	15600	4680	Paid	15600	15600
+NB-024	Bank	Alder Quay Bank	Jordan	Marcus Wan	2026-10-31	19	2026-11-15	Pending	Medical evidence requested	Kestrel Critical Illness Plan	16400	16400	4920	Paid	16400	16400
+NB-025	Bank	Alder Quay Bank	Jordan	Clara Cheuk	2026-11-02	17	2026-11-16	Pending	Premium outstanding	Elmstead Savings Plan	25000	250000	10000	Part paid	250000	125000
+NB-026	Broker	Linden Reach Brokers	Lai Chi Kok	Adrian Leung	2026-11-06	13	2026-11-16	Pending	Underwriting review	Hillmere Protection Plan	20400	20400	7140	Paid	20400	20400
+NB-027	Bank	Alder Quay Bank	Quarry Bay	Jonathan Poon	2026-11-07	12	2026-11-15	Pending	Medical evidence requested	Hillmere Protection Plan	22800	22800	7980	Paid	22800	22800
+NB-028	Bank	Alder Quay Bank	Jordan	Marcus Wan	2026-11-08	11	2026-11-16	Pending	Underwriting review	Hillmere Protection Plan	42000	42000	14700	Paid	42000	42000
+NB-029	Bank	Alder Quay Bank	Quarry Bay	Janice Tso	2026-11-09	10	2026-11-16	Pending	Underwriting review	Hillmere Protection Plan	25200	25200	8820	Paid	25200	25200
+NB-030	Bank	Alder Quay Bank	Jordan	Clara Cheuk	2026-11-10	9	2026-11-16	Pending	Underwriting review	Kestrel Critical Illness Plan	12800	12800	3840	Paid	12800	12800
+NB-031	Bank	Alder Quay Bank	Quarry Bay	Jonathan Poon	2026-11-13	6	2026-11-16	Pending	Premium outstanding	Elmstead Savings Plan	40000	400000	16000	Unpaid	400000	0
+NB-032	Broker	Linden Reach Brokers	Lai Chi Kok	Adrian Leung	2026-11-14	5	2026-11-18	Pending	Awaiting policy delivery	Elmstead Savings Plan	28000	280000	11200	Paid	280000	280000
+NB-033	Bank	Alder Quay Bank	Jordan	Marcus Wan	2026-11-15	4	2026-11-15	Pending	Received	Elmstead Savings Plan	30000	300000	12000	Unpaid	300000	0
+NB-034	Broker	Linden Reach Brokers	Lai Chi Kok	Vivian Hau	2026-11-16	3	2026-11-16	Pending	Received	Hillmere Protection Plan	19800	19800	6930	Unpaid	19800	0
+NB-035	Bank	Alder Quay Bank	Quarry Bay	Jonathan Poon	2026-11-17	2	2026-11-17	Pending	Received	Elmstead Savings Plan	15000	150000	6000	Paid	150000	150000
+NB-036	Broker	Linden Reach Brokers	Lai Chi Kok	Vivian Hau	2026-11-19	0	2026-11-19	Pending	Received	Elmstead Savings Plan	12000	120000	4800	Unpaid	120000	0</pre></div>
+</section>
+
+<section class="card" id="sources">
+  <h2>資料來源</h2>
+  <p class="note">練習中的公開資料已經轉述。如要核實規則，請上網查閱下列原文。</p>
+  <ul class="src"></ul>
+</section>
+<footer>這是工作坊的模擬資料，並非 AIA 發出的文件。</footer>
+</main>
+</body>
+</html>
