@@ -1,4 +1,22 @@
-# Challenge 3 sample designed version (teaching only)
+# Challenge 3 sample result (teaching only, 30 November 2026)
+
+`case-03-example-design.jpg` is the sample result supplied by the AIA PD team (Anson-KC Liu, email of 30 November 2026). It appears on the Challenge 3 Review tab only. It is 1536 × 1024. It is not a learner source download. Learners still attach only `case-03-reference.jpg`.
+
+Accessibility description: Sample result: the family in red and white by the harbour under a golden arc and shield, with the AIA mark and slogan at top right.
+
+無障礙描述：示例成果：一家人穿紅白服裝在海旁散步，上方有金色弧線和盾牌，右上角有 AIA 標誌及口號。
+
+# Challenge 3 starting picture (30 November 2026)
+
+`case-03-reference.jpg` is the original photo supplied by the AIA PD team with the sample above. It is 1536 × 1024. Learners attach it in Copilot and enhance it into a protection visual. Its bytes and SHA-256 are recorded in MANIFEST.json.
+
+Accessibility description: Synthetic starting picture for the publication-concept exercise.
+
+無障礙描述：刊登構思練習用的虛構原圖。
+
+The earlier notes are kept below as a historical record.
+
+# Challenge 3 sample designed version (historical, before 30 November 2026)
 
 `case-03-example-design.jpg` is a teaching sample of one designed direction. It appears on the Challenge 3 Review tab only. It is 1280 × 720. It is not a learner source download, not a Copilot result, not official brand guidance, and not approved for AIA publication. Learners still attach only `case-03-reference.jpg`. No claim of brand rights is made.
 
