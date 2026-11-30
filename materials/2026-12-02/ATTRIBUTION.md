@@ -8,7 +8,7 @@ Accessibility description: Sample result: the family in red and white by the har
 
 # Challenge 3 starting picture (30 November 2026)
 
-`case-03-reference.jpg` is the original photo supplied by the AIA PD team with the sample above. It is 1536 × 1024. Learners attach it in Copilot and enhance it into a protection visual. Its bytes and SHA-256 are recorded in MANIFEST.json.
+`case-03-reference.jpg` is the original photo supplied by the AIA PD team with the sample above. Anson-KC Liu refined it with Copilot to remove two children from an earlier image (email of 30 November 2026). It is 1536 × 1024. Learners attach it in Copilot and enhance it into a protection visual. Its bytes and SHA-256 are recorded in MANIFEST.json.
 
 Accessibility description: Synthetic starting picture for the publication-concept exercise.
 
